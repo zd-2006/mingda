@@ -1,3 +1,0 @@
-spring:
-  datasource:
-    password: ${DB_PASSWORD:147258369.d}
