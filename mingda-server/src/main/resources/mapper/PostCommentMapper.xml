@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mingda.server.mapper.PostCommentMapper">
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO `post_comment` (post_id, user_id, content, like_count)
+        VALUES (#{postId}, #{userId}, #{content}, #{likeCount})
+    </insert>
+
+    <select id="selectByPostId" resultType="com.mingda.pojo.entity.PostComment">
+        SELECT pc.id, pc.post_id, pc.user_id, pc.content, pc.like_count, pc.create_time,
+               u.nickname, u.avatar
+        FROM `post_comment` pc
+        LEFT JOIN `user` u ON pc.user_id = u.id
+        WHERE pc.post_id = #{postId}
+        ORDER BY pc.create_time DESC
+    </select>
+
+</mapper>

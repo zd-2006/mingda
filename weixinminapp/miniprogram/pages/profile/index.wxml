@@ -1,0 +1,40 @@
+<!-- 用户信息卡片 -->
+<view class="user-card" bindtap="goEditProfile">
+  <image class="avatar" src="{{userInfo.avatar || '/images/avatar.png'}}" mode="aspectFill" />
+  <view class="user-info">
+    <view class="nickname">{{userInfo.nickname || '匿名用户'}}</view>
+    <view class="user-id">ID: {{userInfo.id || '—'}}</view>
+  </view>
+  <text class="edit-hint">编辑资料 ›</text>
+</view>
+
+<!-- 菜单列表 -->
+<view class="menu-group">
+  <view class="menu-item" bindtap="goMyPosts">
+    <text class="menu-icon">📝</text>
+    <text class="menu-label">我的发布</text>
+    <view class="menu-right">
+      <text class="menu-count" wx:if="{{myPostCount > 0}}">{{myPostCount}}</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+  <view class="menu-item" bindtap="goMyFavorites">
+    <text class="menu-icon">⭐</text>
+    <text class="menu-label">我的收藏</text>
+    <view class="menu-right">
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+  <view class="menu-item" bindtap="goAbout">
+    <text class="menu-icon">ℹ️</text>
+    <text class="menu-label">关于我们</text>
+    <view class="menu-right">
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+</view>
+
+<!-- 退出登录 -->
+<view class="logout-wrap">
+  <button class="logout-btn" bindtap="logout">退出登录</button>
+</view>

@@ -1,0 +1,36 @@
+<scroll-view class="pg" scroll-y enhanced show-scrollbar="{{false}}">
+
+  <view class="sec">
+    <view class="sec-label">所属榜单</view>
+    <view class="cat-tag">{{catLabel}}</view>
+  </view>
+
+  <view class="sec">
+    <view class="sec-label">名称</view>
+    <input class="inp" placeholder="请输入名称（如：某某老师、某道菜）" value="{{name}}" bindinput="onName" maxlength="50" />
+  </view>
+
+  <!-- 评分 -->
+  <view class="sec">
+    <view class="sec-label">我的评分</view>
+    <view class="score-display">
+      <text class="score-display-num" style="color:{{scoreColor}}">{{score}}</text>
+      <text class="score-display-label">{{scoreLabel}}</text>
+    </view>
+    <slider min="0" max="10" step="0.5" value="{{score}}" bindchange="onScoreChange"
+      block-size="20" activeColor="#1a1a1a" backgroundColor="#eee" />
+    <view class="score-tips">
+      <text>拉</text><text>NPC</text><text>人上人</text><text>顶级</text><text>夯</text>
+    </view>
+    <textarea class="txt comment-txt" placeholder="说说你的看法（选填）..." value="{{content}}" bindinput="onContent" maxlength="200" />
+  </view>
+
+  <view class="sec">
+    <view class="sec-label">描述（选填）</view>
+    <textarea class="txt" placeholder="补充说明一下..." value="{{description}}" bindinput="onDesc" maxlength="300" />
+  </view>
+
+  <button class="btn" bindtap="submit" loading="{{sending}}" disabled="{{sending}}">发布评价</button>
+
+  <view style="height:60rpx;"></view>
+</scroll-view>

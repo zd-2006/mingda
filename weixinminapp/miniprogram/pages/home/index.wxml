@@ -1,0 +1,50 @@
+<!-- 搜索栏 -->
+<view class="search-bar">
+  <view class="search-inner">
+    <text class="search-icon">🔍</text>
+    <input class="search-input" placeholder="搜索校园指南..." value="{{keyword}}" bindinput="onSearch" bindconfirm="doSearch" confirm-type="search" />
+  </view>
+</view>
+
+<!-- 轮播图 -->
+<view class="banner-wrap" wx:if="{{banners.length > 0}}">
+  <swiper class="banner" indicator-dots autoplay circular interval="3000" indicator-color="rgba(255,255,255,.5)" indicator-active-color="#fff">
+    <swiper-item wx:for="{{banners}}" wx:key="id" data-id="{{item.id}}" bindtap="goDetail">
+      <view class="banner-item">
+        <image wx:if="{{item.coverUrl}}" class="banner-img" src="{{item.coverUrl}}" mode="aspectFill" />
+        <view class="banner-placeholder">
+          <text class="banner-placeholder-text">{{item.title}}</text>
+        </view>
+        <view class="banner-title">{{item.title}}</view>
+      </view>
+    </swiper-item>
+  </swiper>
+</view>
+
+<!-- 标题 -->
+<view class="section-hd">
+  <text class="section-title">校园指南</text>
+  <text class="section-sub">新生必看 · 生活攻略</text>
+</view>
+
+<!-- 列表 -->
+<view class="list">
+  <view wx:if="{{loading}}" class="state">加载中...</view>
+  <view wx:elif="{{guides.length === 0}}" class="state">暂无指南内容</view>
+
+  <block wx:else>
+    <view class="guide-card" wx:for="{{guides}}" wx:key="id" data-id="{{item.id}}" bindtap="goDetail">
+      <view class="guide-info">
+        <view class="guide-title">{{item.title}}</view>
+        <view class="guide-desc">{{item.summary || item.content}}</view>
+        <view class="guide-time">{{item.createTime}}</view>
+      </view>
+      <image wx:if="{{item.coverUrl}}" class="guide-thumb" src="{{item.coverUrl}}" mode="aspectFill" />
+    </view>
+
+    <view class="loading-more" wx:if="{{loadingMore}}">加载中...</view>
+    <view class="loading-more" wx:elif="{{!hasMore && guides.length > 0}}">— 没有更多了 —</view>
+  </block>
+</view>
+
+<view class="safe-bottom"></view>

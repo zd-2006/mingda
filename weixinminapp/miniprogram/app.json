@@ -1,0 +1,50 @@
+{
+  "pages": [
+    "pages/welcome/index",
+    "pages/leaderboard/index",
+    "pages/home/index",
+    "pages/post-square/index",
+    "pages/profile/index",
+    "pages/login/index",
+    "pages/publish/index",
+    "pages/post-detail/index",
+    "pages/guide-detail/index",
+    "pages/my-posts/index",
+    "pages/my-favorites/index",
+    "pages/edit-profile/index",
+    "pages/rank-detail/index"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTitleText": "鸣大",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#6885f5",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/leaderboard/index",
+        "text": "评分榜",
+        "iconPath": "images/icons/home.png",
+        "selectedIconPath": "images/icons/home-active.png"
+      },
+      {
+        "pagePath": "pages/post-square/index",
+        "text": "圈子",
+        "iconPath": "images/icons/examples.png",
+        "selectedIconPath": "images/icons/examples-active.png"
+      },
+      {
+        "pagePath": "pages/profile/index",
+        "text": "我的",
+        "iconPath": "images/icons/usercenter.png",
+        "selectedIconPath": "images/icons/usercenter-active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json"
+}

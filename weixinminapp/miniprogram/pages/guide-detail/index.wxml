@@ -1,0 +1,10 @@
+<view class="state" wx:if="{{loading}}">加载中...</view>
+
+<scroll-view wx:else class="page" scroll-y enhanced show-scrollbar="{{false}}">
+  <view class="card">
+    <image wx:if="{{guide.coverUrl}}" class="cover" src="{{guide.coverUrl}}" mode="widthFix" />
+    <view class="title">{{guide.title}}</view>
+    <view class="time">{{guide.createTime}}</view>
+    <view class="content">{{guide.content}}</view>
+  </view>
+</scroll-view>

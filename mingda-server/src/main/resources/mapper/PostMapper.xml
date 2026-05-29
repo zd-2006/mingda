@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mingda.server.mapper.PostMapper">
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO `post` (user_id, title, content, category, sub_tag, attitude, rating, image_url, comment_count)
+        VALUES (#{userId}, #{title}, #{content}, #{category}, #{subTag}, #{attitude}, #{rating}, #{imageUrl}, #{commentCount})
+    </insert>
+
+    <select id="selectById" resultType="com.mingda.pojo.entity.Post">
+        SELECT p.id, p.user_id, p.title, p.content, p.category, p.sub_tag, p.attitude,
+               p.rating, p.image_url, p.comment_count, p.create_time, p.update_time,
+               u.nickname, u.avatar
+        FROM `post` p
+        LEFT JOIN `user` u ON p.user_id = u.id
+        WHERE p.id = #{id}
+    </select>
+
+    <select id="selectList" resultType="com.mingda.pojo.entity.Post">
+        SELECT p.id, p.user_id, p.title, p.content, p.category, p.sub_tag, p.attitude,
+               p.rating, p.image_url, p.comment_count, p.create_time, p.update_time,
+               u.nickname, u.avatar
+        FROM `post` p
+        LEFT JOIN `user` u ON p.user_id = u.id
+        <where>
+            <if test="category != null and category != ''">
+                AND p.category = #{category}
+            </if>
+        </where>
+        <choose>
+            <when test="sort == 'rating'">ORDER BY p.rating DESC, p.create_time DESC</when>
+            <otherwise>ORDER BY p.create_time DESC</otherwise>
+        </choose>
+        LIMIT #{offset}, #{pageSize}
+    </select>
+
+    <update id="incrementCommentCount">
+        UPDATE `post` SET comment_count = comment_count + 1, update_time = NOW()
+        WHERE id = #{id}
+    </update>
+
+</mapper>

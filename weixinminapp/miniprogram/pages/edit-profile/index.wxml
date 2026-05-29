@@ -1,0 +1,29 @@
+<!-- 头像 -->
+<view class="section">
+  <view class="section-label">头像</view>
+  <view class="avatar-wrap" bindtap="chooseAvatar">
+    <image class="avatar" src="{{avatar || '/images/avatar.png'}}" mode="aspectFill" />
+    <text class="avatar-tip">点击更换</text>
+  </view>
+</view>
+
+<!-- 昵称 -->
+<view class="section">
+  <view class="section-label">昵称</view>
+  <input class="nickname-input" value="{{nickname}}" bindinput="onNicknameInput" placeholder="给自己起个名字吧" maxlength="20" />
+  <view class="char-count">{{nickname.length}}/20</view>
+</view>
+
+<!-- 性别 -->
+<view class="section">
+  <view class="section-label">性别</view>
+  <picker mode="selector" range="{{genders}}" value="{{gender}}" bindchange="onGenderChange">
+    <view class="picker-item">
+      <text>{{genders[gender]}}</text>
+      <text class="picker-arrow">›</text>
+    </view>
+  </picker>
+</view>
+
+<!-- 保存 -->
+<button class="save-btn" bindtap="save" loading="{{saving}}" disabled="{{saving}}">保存</button>

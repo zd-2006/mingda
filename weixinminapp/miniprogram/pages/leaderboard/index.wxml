@@ -1,0 +1,39 @@
+<!-- 头部 -->
+<view class="header">
+  <view class="header-title">民大评分榜</view>
+  <view class="header-sub">已收录 {{entryCount}} 个条目</view>
+</view>
+
+<!-- 分类 Tabs -->
+<view class="tab-bar">
+  <view
+    wx:for="{{tabs}}" wx:key="key"
+    class="tab {{activeTab === item.key ? 'on' : ''}}"
+    data-key="{{item.key}}"
+    bindtap="switchTab"
+  >{{item.label}}</view>
+</view>
+
+<!-- 单列榜单 -->
+<view class="board">
+  <view wx:if="{{loading}}" class="state">加载中...</view>
+  <view wx:elif="{{list.length === 0}}" class="state">暂无数据</view>
+
+  <view wx:else>
+    <view
+      class="card-wrap" wx:for="{{list}}" wx:key="id"
+      data-id="{{item.id}}" bindtap="goDetail"
+    >
+      <view class="card">
+        <text class="rank">{{item.rank}}</text>
+        <view class="card-info">
+          <text class="name">{{item.name}}</text>
+          <text class="score">{{item.rating}}</text>
+        </view>
+      </view>
+      <image class="level-img" src="{{item.levelImage}}" mode="aspectFill" />
+    </view>
+  </view>
+</view>
+
+<view class="safe-bottom"></view>

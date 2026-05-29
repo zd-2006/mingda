@@ -1,0 +1,93 @@
+<!-- 页面头部 -->
+<view class="hd">
+  <view class="hd-title">避雷 / 评分圈子</view>
+  <view class="hd-sub">看评分 · 看避雷 · 发吐槽</view>
+</view>
+
+<!-- 吸顶筛选 -->
+<view class="sticky">
+  <!-- Tabs -->
+  <view class="tabs">
+    <view
+      wx:for="{{tabs}}"
+      wx:key="key"
+      class="tab {{activeTab === item.key ? 'on' : ''}}"
+      data-key="{{item.key}}"
+      bindtap="switchTab"
+    >{{item.label}}</view>
+  </view>
+  <!-- 排序 -->
+  <view class="sort-row">
+    <view class="sort-inner">
+      <view
+        wx:for="{{sorts}}"
+        wx:key="key"
+        class="sort-item {{activeSort === item.key ? 'on' : ''}}"
+        data-key="{{item.key}}"
+        bindtap="switchSort"
+      >{{item.label}}</view>
+    </view>
+  </view>
+</view>
+
+<!-- 列表 -->
+<view class="list">
+  <!-- 加载中 -->
+  <view class="state" wx:if="{{loading}}">加载中...</view>
+
+  <!-- 空 -->
+  <view class="state" wx:elif="{{list.length === 0}}">暂无帖子，快来发第一条吧</view>
+
+  <!-- 卡片 -->
+  <block wx:else>
+    <view
+      wx:for="{{list}}"
+      wx:key="id"
+      class="card"
+      data-id="{{item.id}}"
+      bindtap="goDetail"
+    >
+      <!-- 标题 -->
+      <view class="card-title">{{item.title}}</view>
+
+      <!-- 标签 -->
+      <view class="card-tags">
+        <text class="tag tag-cat">{{item.subTag}}</text>
+        <text class="tag tag-att tag-{{item.attitude}}">{{item.attitudeLabel}}</text>
+      </view>
+
+      <!-- 评分 -->
+      <view class="card-rate">
+        <view class="stars">
+          <text wx:for="{{item.stars}}" wx:key="idx" wx:for-index="idx"
+            class="star {{item === 'full' ? 'on' : item === 'half' ? 'half' : 'off'}}"
+          >★</text>
+        </view>
+        <text class="rate-num">{{item.rating}}</text>
+        <text class="rate-tip" style="color:{{item.attitudeColor}}">{{item.attitudeLabel}}</text>
+      </view>
+
+      <!-- 底部 -->
+      <view class="card-foot">
+        <view class="foot-left">
+          <text>💬 {{item.commentCount}}</text>
+          <text class="dot">·</text>
+          <text class="foot-time">{{item.timeText}}</text>
+        </view>
+        <image wx:if="{{item.imageUrl}}" class="thumb" src="{{item.imageUrl}}" mode="aspectFill" />
+      </view>
+    </view>
+
+    <view class="loading-more" wx:if="{{loadingMore}}">加载中...</view>
+    <view class="loading-more" wx:elif="{{!hasMore && list.length > 0}}">— 没有更多了 —</view>
+  </block>
+
+  <!-- 底部安全距离 -->
+  <view class="safe"></view>
+</view>
+
+<!-- 发帖按钮 -->
+<view class="fab" bindtap="goPublish">
+  <text class="fab-icon">✏</text>
+  <text>发布帖子</text>
+</view>

@@ -1,0 +1,13 @@
+<view class="state" wx:if="{{loading}}">加载中...</view>
+<view class="state" wx:elif="{{list.length === 0}}">暂无发布内容</view>
+
+<view wx:else class="list">
+  <view class="card" wx:for="{{list}}" wx:key="id" data-id="{{item.id}}" bindtap="goDetail">
+    <view class="card-title">{{item.title}}</view>
+    <view class="card-desc">{{item.content}}</view>
+    <view class="card-foot">
+      <text class="card-time">{{item.createTime}}</text>
+      <text class="card-comments">💬 {{item.commentCount || 0}}</text>
+    </view>
+  </view>
+</view>

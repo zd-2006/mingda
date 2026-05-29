@@ -1,0 +1,48 @@
+<view class="state" wx:if="{{loading}}">加载中...</view>
+
+<view wx:else class="page">
+  <view class="card">
+    <view class="title">{{item.name}}</view>
+    <view class="tag" wx:if="{{item.catLabel}}">{{item.catLabel}}</view>
+
+    <!-- 等级大图 -->
+    <view class="level-show">
+      <image class="level-img" src="{{item.levelImage}}" mode="aspectFit" />
+      <text class="level-name" style="color:{{item.levelColor}}">{{item.levelLabel}}</text>
+    </view>
+
+    <!-- 评分 -->
+    <view class="score-row">
+      <text class="score">{{item.rating}}</text>
+      <text class="score-sub">{{item.ratingCount}}人评价</text>
+    </view>
+
+    <!-- 描述 -->
+    <view class="desc" wx:if="{{item.description}}">{{item.description}}</view>
+
+    <!-- 评价按钮 -->
+    <button class="rate-btn" bindtap="toggleRate">{{showRate ? '收起' : '我要评价'}}</button>
+  </view>
+
+  <!-- 评价表单 -->
+  <view class="card" wx:if="{{showRate}}">
+    <view class="section-title">我的评分: {{myScore}}</view>
+    <slider min="0" max="10" step="0.5" value="{{myScore}}" bindchange="onScoreChange"
+      block-size="20" activeColor="#1a1a1a" backgroundColor="#eee" />
+    <textarea class="rate-input" placeholder="说说你的看法..." value="{{myContent}}" bindinput="onContentInput" maxlength="200" />
+    <button class="submit-btn" bindtap="submitRate">提交评价</button>
+  </view>
+
+  <!-- 评价列表 -->
+  <view class="card">
+    <view class="section-title">全部评价 ({{ratings.length}})</view>
+    <view wx:if="{{ratings.length === 0}}" class="empty">暂无评价，快来第一个评价吧</view>
+    <view wx:for="{{ratings}}" wx:key="id" class="cmt">
+      <view class="cmt-hd">
+        <text class="cmt-name">{{item.nickname || '匿名用户'}}</text>
+        <text class="cmt-score">{{item.score}}</text>
+      </view>
+      <view class="cmt-body" wx:if="{{item.content}}">{{item.content}}</view>
+    </view>
+  </view>
+</view>

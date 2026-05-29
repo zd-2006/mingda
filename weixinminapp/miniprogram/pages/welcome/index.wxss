@@ -1,0 +1,29 @@
+page { background: #1a1a1a; }
+
+.splash {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  height: 100vh;
+}
+
+.logo-box {
+  display: flex; flex-direction: column; align-items: center;
+}
+.logo-text {
+  font-size: 120rpx; font-weight: 900; color: #fff;
+  letter-spacing: 20rpx;
+}
+.logo-sub {
+  font-size: 40rpx; font-weight: 600; color: #6885f5;
+  margin-top: 8rpx; letter-spacing: 12rpx;
+}
+
+.slogan {
+  font-size: 26rpx; color: #666; margin-top: 60rpx;
+  letter-spacing: 4rpx;
+}
+
+.footer {
+  position: fixed; bottom: calc(80rpx + env(safe-area-inset-bottom));
+  font-size: 22rpx; color: #444;
+}

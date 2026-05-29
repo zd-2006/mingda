@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mingda.server.mapper.RankRatingMapper">
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO `rank_rating` (item_id, user_id, score, content)
+        VALUES (#{itemId}, #{userId}, #{score}, #{content})
+    </insert>
+
+    <select id="selectByUserAndItem" resultType="com.mingda.pojo.entity.RankRating">
+        SELECT id, item_id, user_id, score, content, create_time
+        FROM `rank_rating`
+        WHERE user_id = #{userId} AND item_id = #{itemId}
+    </select>
+
+    <select id="selectByItemId" resultType="com.mingda.pojo.entity.RankRating">
+        SELECT r.id, r.item_id, r.user_id, r.score, r.content, r.create_time,
+               u.nickname as nickname
+        FROM `rank_rating` r
+        LEFT JOIN `user` u ON r.user_id = u.id
+        WHERE r.item_id = #{itemId}
+        ORDER BY r.create_time DESC
+    </select>
+
+    <select id="avgScoreByItemId" resultType="java.math.BigDecimal">
+        SELECT AVG(score) FROM `rank_rating` WHERE item_id = #{itemId}
+    </select>
+
+    <select id="countByItemId" resultType="int">
+        SELECT COUNT(*) FROM `rank_rating` WHERE item_id = #{itemId}
+    </select>
+
+</mapper>

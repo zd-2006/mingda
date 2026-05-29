@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mingda.server.mapper.RankItemMapper">
+
+    <select id="selectByCategory" resultType="com.mingda.pojo.entity.RankItem">
+        SELECT id, name, category, rating, rating_count, description, image,
+               create_time, update_time
+        FROM `rank_item`
+        WHERE category = #{category}
+        ORDER BY rating DESC
+    </select>
+
+    <select id="selectById" resultType="com.mingda.pojo.entity.RankItem">
+        SELECT id, name, category, rating, rating_count, description, image,
+               create_time, update_time
+        FROM `rank_item`
+        WHERE id = #{id}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO `rank_item` (name, category, rating, rating_count, description, image)
+        VALUES (#{name}, #{category}, #{rating}, #{ratingCount}, #{description}, #{image})
+    </insert>
+
+    <update id="updateRating">
+        UPDATE `rank_item`
+        SET rating = #{rating}, rating_count = #{ratingCount}, update_time = NOW()
+        WHERE id = #{id}
+    </update>
+
+</mapper>

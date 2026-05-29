@@ -1,0 +1,69 @@
+<scroll-view class="pg" scroll-y enhanced show-scrollbar="{{false}}">
+
+  <!-- 分类选择 -->
+  <view class="sec">
+    <view class="sec-label">分类</view>
+    <view class="row">
+      <view
+        wx:for="{{cats}}" wx:key="*this" wx:for-index="i"
+        class="chip {{catIdx === i ? 'on' : ''}}"
+        data-idx="{{i}}" bindtap="pickCat"
+      >{{item}}</view>
+    </view>
+  </view>
+
+  <!-- 子标签 -->
+  <view class="sec">
+    <view class="sec-label">具体</view>
+    <view class="row">
+      <view
+        wx:for="{{subs}}" wx:key="*this" wx:for-index="i"
+        class="chip chip-sm {{subIdx === i ? 'on' : ''}}"
+        data-idx="{{i}}" bindtap="pickSub"
+      >{{item}}</view>
+    </view>
+  </view>
+
+  <!-- 态度 -->
+  <view class="sec">
+    <view class="sec-label">态度</view>
+    <view class="row">
+      <view
+        wx:for="{{attitudes}}" wx:key="key" wx:for-index="i"
+        class="att-chip att-{{item.key}} {{attIdx === i ? 'on' : ''}}"
+        data-idx="{{i}}" bindtap="pickAtt"
+      >{{item.icon}} {{item.label}}</view>
+    </view>
+  </view>
+
+  <!-- 标题 -->
+  <view class="sec">
+    <view class="sec-label">标题</view>
+    <input class="inp" placeholder="一句话概括" value="{{title}}" bindinput="onTitle" maxlength="50" />
+  </view>
+
+  <!-- 正文 -->
+  <view class="sec">
+    <view class="sec-label">内容</view>
+    <textarea class="txt" placeholder="展开说说你的经历、理由和感受…" value="{{content}}" bindinput="onContent" maxlength="500" auto-height />
+  </view>
+
+  <!-- 图片 -->
+  <view class="sec">
+    <view class="sec-label">图片（选填）</view>
+    <view class="img-row">
+      <view wx:for="{{images}}" wx:key="*this" wx:for-index="i" class="img-box">
+        <image class="img" src="{{item}}" mode="aspectFill" />
+        <view class="img-del" data-idx="{{i}}" bindtap="delImg">✕</view>
+      </view>
+      <view wx:if="{{images.length < 3}}" class="img-add" bindtap="chooseImg">
+        <text>+</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 提交 -->
+  <button class="btn" bindtap="submit" loading="{{sending}}" disabled="{{sending}}">发布帖子</button>
+
+  <view style="height:60rpx;"></view>
+</scroll-view>

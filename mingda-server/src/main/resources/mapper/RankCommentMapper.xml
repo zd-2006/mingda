@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mingda.server.mapper.RankCommentMapper">
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO `rank_comment` (item_id, user_id, content, parent_id)
+        VALUES (#{itemId}, #{userId}, #{content}, #{parentId})
+    </insert>
+
+    <select id="selectByItemId" resultType="com.mingda.pojo.entity.RankComment">
+        SELECT rc.id, rc.item_id, rc.user_id, rc.content, rc.parent_id, rc.create_time,
+               u.nickname, u.avatar
+        FROM `rank_comment` rc
+        LEFT JOIN `user` u ON rc.user_id = u.id
+        WHERE rc.item_id = #{itemId} AND rc.parent_id = 0
+        ORDER BY rc.create_time DESC
+    </select>
+
+    <select id="selectReplies" resultType="com.mingda.pojo.entity.RankComment">
+        SELECT rc.id, rc.item_id, rc.user_id, rc.content, rc.parent_id, rc.create_time,
+               u.nickname, u.avatar
+        FROM `rank_comment` rc
+        LEFT JOIN `user` u ON rc.user_id = u.id
+        WHERE rc.parent_id = #{parentId}
+        ORDER BY rc.create_time ASC
+    </select>
+
+</mapper>

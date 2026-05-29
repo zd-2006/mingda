@@ -1,0 +1,8 @@
+<view class="splash">
+  <view class="logo-box">
+    <text class="logo-text">民大</text>
+    <text class="logo-sub">评分榜</text>
+  </view>
+  <view class="slogan">一鸣惊民 · 校园匿名社区</view>
+  <view class="footer">鸣大出品</view>
+</view>
