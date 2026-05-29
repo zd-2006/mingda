@@ -10,30 +10,43 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.mingdatong</groupId>
-    <artifactId>mindatong</artifactId>
+    <groupId>com.mingda</groupId>
+    <artifactId>mingda</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <packaging>pom</packaging>
     <name>mindatong</name>
     <description>鸣大 - 校园匿名社区小程序后端</description>
 
     <modules>
-        <module>mingdatong-common</module>
-        <module>mingdatong-server</module>
-        <module>mingdatong-admin</module>
+        <module>mingda-common</module>
+        <module>mingda-server</module>
+        <module>mingda-pojo</module>
+        <module>mingda-admin</module>
     </modules>
 
     <properties>
         <java.version>17</java.version>
-        <mybatis-spring-boot.version>3.0.5</mybatis-spring-boot.version>
+        <mybatis-spring-boot.version>4.0.1</mybatis-spring-boot.version>
         <springdoc.version>2.3.0</springdoc.version>
+        <jjwt.version>0.12.6</jjwt.version>
+
     </properties>
 
     <dependencyManagement>
         <dependencies>
             <dependency>
-                <groupId>com.mingdatong</groupId>
-                <artifactId>mingdatong-common</artifactId>
+                <groupId>com.mingda</groupId>
+                <artifactId>mingda-common</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.mingda</groupId>
+                <artifactId>mingda-pojo</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.mingda</groupId>
+                <artifactId>mingda-server</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
@@ -51,7 +64,25 @@
                 <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
                 <version>${springdoc.version}</version>
             </dependency>
+            <dependency>
+                <groupId>io.jsonwebtoken</groupId>
+                <artifactId>jjwt-api</artifactId>
+                <version>${jjwt.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.jsonwebtoken</groupId>
+                <artifactId>jjwt-impl</artifactId>
+                <version>${jjwt.version}</version>
+                <scope>runtime</scope>
+            </dependency>
+            <dependency>
+                <groupId>io.jsonwebtoken</groupId>
+                <artifactId>jjwt-jackson</artifactId>
+                <version>${jjwt.version}</version>
+                <scope>runtime</scope>
+            </dependency>
         </dependencies>
+
     </dependencyManagement>
 
     <build>

@@ -4,14 +4,14 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>com.mingdatong</groupId>
-        <artifactId>mindatong</artifactId>
+        <groupId>com.mingda</groupId>
+        <artifactId>mingda</artifactId>
         <version>0.0.1-SNAPSHOT</version>
     </parent>
 
-    <artifactId>mingdatong-common</artifactId>
-    <name>mingdatong-common</name>
-    <description>公共模块 — DTO、工具类、常量</description>
+    <artifactId>mingda-pojo</artifactId>
+    <name>mingda-pojo</name>
+    <description>实体类模块 — Entity、DTO、VO</description>
 
     <dependencies>
         <dependency>

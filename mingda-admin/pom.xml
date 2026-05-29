@@ -4,19 +4,19 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>com.mingdatong</groupId>
-        <artifactId>mindatong</artifactId>
+        <groupId>com.mingda</groupId>
+        <artifactId>mingda</artifactId>
         <version>0.0.1-SNAPSHOT</version>
     </parent>
 
-    <artifactId>mingdatong-admin</artifactId>
+    <artifactId>mingda-admin</artifactId>
     <name>mingdatong-admin</name>
     <description>后台管理模块（规划中）</description>
 
     <dependencies>
         <dependency>
-            <groupId>com.mingdatong</groupId>
-            <artifactId>mingdatong-common</artifactId>
+            <groupId>com.mingda</groupId>
+            <artifactId>mingda-common</artifactId>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
